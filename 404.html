@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信号丢失 · 梦境气象台</title>
+<meta name="description" content="该观测坐标不存在，信号已丢失。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .not-found {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+  }
+  .not-found .code {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 12vw, 7rem);
+    background: linear-gradient(120deg, #f2f4ff 20%, var(--cyan) 55%, #cfe9ff 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+  .not-found p { color: var(--ink-dim); max-width: 40ch; margin-bottom: 30px; }
+</style>
+</head>
+<body>
+<canvas id="sky-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="not-found">
+  <p class="code">Ø‑404</p>
+  <h1 style="font-family:var(--font-display); font-size:1.4rem; margin-bottom:16px;">该观测坐标不存在</h1>
+  <p>此处信号已丢失于云层之上，你所寻找的现象未被记录在档案馆中。</p>
+  <a href="/" class="btn btn-primary">返回观测站首页</a>
+</div>
+
+<script>
+  // minimal starfield reuse (no forecast/archive DOM present on this page)
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canvas = document.getElementById('sky-canvas');
+    var ctx = canvas.getContext('2d');
+    var stars = [], w, h, dpr, t = 0;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round((w * h) / 9000);
+      stars = Array.from({ length: count }, function () {
+        return { x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + 0.2, phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.4 + 0.1 };
+      });
+    }
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      stars.forEach(function (s) {
+        var tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(t * s.speed + s.phase);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(238,241,251,' + (0.5 * tw) + ')';
+        ctx.fill();
+      });
+      t += 0.01;
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    draw();
+  })();
+</script>
+</body>
+</html>

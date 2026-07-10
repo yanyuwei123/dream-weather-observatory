@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>梦境气象台 · Dream Weather Observatory</title>
+<meta name="description" content="梦境气象台是一座虚构的观测机构，用天气预报的形式记录人类的梦境、情绪与潜意识——记忆薄雾、焦虑雷暴、灵感极光、时间逆流，皆在此被观测与存档。">
+<meta name="theme-color" content="#0a0e1f">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="梦境气象台 · Dream Weather Observatory">
+<meta property="og:description" content="今晚，你的梦里会是什么天气？我们观测云层之上的记忆、情绪与潜意识。">
+<meta property="og:image" content="/assets/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="梦境气象台 · Dream Weather Observatory">
+<meta name="twitter:description" content="今晚，你的梦里会是什么天气？我们观测云层之上的记忆、情绪与潜意识。">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<canvas id="sky-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-nav" id="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">
+      <span class="brand-glyph">✧</span>
+      <span class="brand-text">
+        <span class="brand-zh">梦境气象台</span>
+        <span class="brand-en">DREAM WEATHER OBSERVATORY</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="打开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#forecast">七夜预报</a>
+      <a href="#archive">现象档案馆</a>
+      <a href="#generator">梦境生成器</a>
+      <a href="#map">观测地图</a>
+      <a href="#about">关于我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">虚构观测机构 · 编号 Ø-1147</p>
+      <h1 class="hero-title reveal">
+        <span class="hero-zh">今晚，你的梦里<br>会是什么天气？</span>
+      </h1>
+      <p class="hero-sub reveal">我们观测云层之上的记忆、情绪与潜意识。</p>
+
+      <div class="hero-actions reveal">
+        <a href="#forecast" class="btn btn-primary">查看今晚预报</a>
+        <a href="#archive" class="btn btn-ghost">进入梦境档案馆</a>
+      </div>
+    </div>
+
+    <div class="orb-stage reveal" aria-hidden="true">
+      <div class="orb-orbits">
+        <span class="orbit orbit-1"></span>
+        <span class="orbit orbit-2"></span>
+        <span class="orbit orbit-3"></span>
+      </div>
+      <div class="orb">
+        <div class="orb-core"></div>
+        <div class="orb-mist"></div>
+        <div class="orb-ring"></div>
+      </div>
+      <span class="coord coord-1">37.7°N · 记忆层</span>
+      <span class="coord coord-2">潜意识 深度 IV</span>
+      <span class="coord coord-3">轨道漂移 0.3°/时</span>
+    </div>
+
+    <div class="hero-readout reveal" role="group" aria-label="今日梦境天气">
+      <p class="readout-title">今日梦境天气</p>
+      <dl class="readout-grid">
+        <div class="readout-item">
+          <dt>当前现象</dt>
+          <dd>记忆薄雾</dd>
+        </div>
+        <div class="readout-item">
+          <dt>情绪温度</dt>
+          <dd>17℃</dd>
+        </div>
+        <div class="readout-item">
+          <dt>潜意识湿度</dt>
+          <dd>82%</dd>
+        </div>
+        <div class="readout-item">
+          <dt>清醒概率</dt>
+          <dd>36%</dd>
+        </div>
+        <div class="readout-item">
+          <dt>梦境能见度</dt>
+          <dd>低</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"><span></span>向下观测</div>
+  </section>
+
+  <!-- 七夜预报 -->
+  <section class="section" id="forecast">
+    <div class="section-head reveal">
+      <p class="section-kicker">02 / 未来观测</p>
+      <h2>七夜梦境预报</h2>
+      <p class="section-desc">仪表盘持续采样潜意识信号，以下为本周夜间天气推演，误差范围随清醒程度浮动。</p>
+    </div>
+
+    <div class="forecast-grid" id="forecast-grid"></div>
+  </section>
+
+  <!-- 现象档案馆 -->
+  <section class="section section-alt" id="archive">
+    <div class="section-head reveal">
+      <p class="section-kicker">03 / 长期存档</p>
+      <h2>梦境现象档案馆</h2>
+      <p class="section-desc">每一种现象都被独立编目，附带其形成机制与观测记录。点选卡片以展开档案。</p>
+    </div>
+
+    <div class="archive-grid" id="archive-grid"></div>
+  </section>
+
+  <!-- 梦境生成器 -->
+  <section class="section" id="generator">
+    <div class="section-head reveal">
+      <p class="section-kicker">04 / 实时观测</p>
+      <h2>生成今晚的梦境天气</h2>
+      <p class="section-desc">输入你此刻的状态，观测站将为你推演一份专属的夜间天气报告。</p>
+    </div>
+
+    <div class="generator-panel reveal">
+      <form id="generator-form" class="generator-form">
+        <fieldset class="param-group">
+          <legend>当前情绪</legend>
+          <div class="chip-row" data-group="mood">
+            <button type="button" class="chip" data-value="平静">平静</button>
+            <button type="button" class="chip" data-value="兴奋">兴奋</button>
+            <button type="button" class="chip" data-value="疲惫">疲惫</button>
+            <button type="button" class="chip" data-value="焦虑">焦虑</button>
+            <button type="button" class="chip" data-value="怀旧">怀旧</button>
+            <button type="button" class="chip" data-value="迷茫">迷茫</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="param-group">
+          <legend>入睡时间</legend>
+          <div class="chip-row" data-group="time">
+            <button type="button" class="chip" data-value="午夜之前">午夜之前</button>
+            <button type="button" class="chip" data-value="午夜">午夜</button>
+            <button type="button" class="chip" data-value="凌晨">凌晨</button>
+            <button type="button" class="chip" data-value="接近清晨">接近清晨</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="param-group">
+          <legend>最近记忆</legend>
+          <div class="chip-row" data-group="memory">
+            <button type="button" class="chip" data-value="旅行">旅行</button>
+            <button type="button" class="chip" data-value="童年">童年</button>
+            <button type="button" class="chip" data-value="工作">工作</button>
+            <button type="button" class="chip" data-value="某个人">某个人</button>
+            <button type="button" class="chip" data-value="未知地点">未知地点</button>
+            <button type="button" class="chip" data-value="未来世界">未来世界</button>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-observe" id="observe-btn">开始观测</button>
+      </form>
+
+      <div class="generator-result" id="generator-result" aria-live="polite">
+        <div class="result-empty" id="result-empty">
+          <span class="result-empty-icon">◌</span>
+          <p>选择三项参数后，仪器将开始采样。</p>
+        </div>
+        <div class="result-content" id="result-content" hidden>
+          <p class="result-label">今晚的梦境天气</p>
+          <h3 class="result-name" id="result-name">—</h3>
+          <dl class="result-stats">
+            <div><dt>情绪温度</dt><dd id="result-temp">—</dd></div>
+            <div><dt>梦境强度</dt><dd id="result-intensity">—</dd></div>
+            <div><dt>清醒概率</dt><dd id="result-wake">—</dd></div>
+          </dl>
+          <p class="result-note-title">观测说明</p>
+          <p class="result-note" id="result-note">—</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 全球观测地图 -->
+  <section class="section section-alt" id="map">
+    <div class="section-head reveal">
+      <p class="section-kicker">05 / 分布观测</p>
+      <h2>全球梦境观测地图</h2>
+      <p class="section-desc">遍布六座观测站的潜意识信号采集点，悬停以查看当地实时现象。</p>
+    </div>
+
+    <div class="map-wrap reveal">
+      <svg class="map-svg" viewBox="0 0 1000 500" role="img" aria-label="全球梦境观测地图" id="map-svg">
+        <defs>
+          <radialGradient id="mapGlow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stop-color="#1c2b52" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#0a0e1f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="1000" height="500" fill="url(#mapGlow)"/>
+        <g class="map-grid" id="map-grid"></g>
+        <g class="map-points" id="map-points"></g>
+      </svg>
+      <div class="map-tooltip" id="map-tooltip" hidden>
+        <p class="tooltip-city" id="tooltip-city">—</p>
+        <p class="tooltip-phenom" id="tooltip-phenom">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="section about" id="about">
+    <div class="about-inner reveal">
+      <p class="section-kicker">06 / 机构档案</p>
+      <p class="about-text">
+        梦境气象台成立于一个不存在的年份。我们不预测真实天气，也不解释梦境。
+        我们只负责记录那些在清醒与睡眠之间短暂出现的现象。
+      </p>
+      <p class="about-emphasis">这里的一切都是虚构的，但你昨晚的梦可能不是。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <p class="footer-en">Dream Weather Observatory</p>
+      <p class="footer-zh">梦境气象台</p>
+    </div>
+    <p class="footer-status">正在持续观测人类夜间意识。</p>
+    <p class="footer-year" id="footer-year">© 2026</p>
+  </div>
+</footer>
+
+<script src="/script.js"></script>
+</body>
+</html>
